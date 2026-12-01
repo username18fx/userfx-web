@@ -1,0 +1,373 @@
+
+/* USER FX · Editorial opening from the supplied cinematic reference. */
+.fx-scroll-story {
+  color: #f4efe6;
+  background: #05070b;
+  isolation: isolate;
+}
+.fx-scroll-story * {
+  box-sizing: border-box;
+}
+.fx-scroll-hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(90% 60% at 18% 30%,rgba(63,216,208,.07),transparent 65%),radial-gradient(75% 75% at 88% 78%,rgba(215,185,129,.07),transparent 70%),#05070b;
+}
+.fx-scroll-axis {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg,transparent,rgba(63,216,208,.46) 25%,rgba(63,216,208,.46) 78%,transparent);
+}
+.fx-scroll-topline {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  inset-inline: 0;
+  height: var(--fx-nav-h, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-inline: clamp(18px,4vw,76px);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  background: rgba(5,7,11,.91);
+}
+.fx-scroll-brand-wrap,.fx-scroll-brand,.fx-scroll-quick-nav {
+  display: flex;
+  align-items: center;
+}
+.fx-scroll-brand-wrap {
+  gap: 16px;
+}
+.fx-scroll-brand {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4efe6;
+  font-family: "Syne","Funnel Display",system-ui,sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .26em;
+  cursor: pointer;
+}
+.fx-scroll-brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.fx-scroll-quick-nav {
+  gap: clamp(13px,2vw,42px);
+}
+.fx-scroll-quick-nav a {
+  color: rgba(244,239,230,.58);
+  font-family: "IBM Plex Mono",ui-monospace,monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.fx-scroll-quick-nav a:hover,.fx-scroll-quick-nav a:focus-visible {
+  color: #3fd8d0;
+}
+.fx-scroll-quick-nav button {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.fx-scroll-quick-nav button span {
+  width: 25px;
+  height: 1px;
+  background: #f4efe6;
+}
+.fx-scroll-quick-nav button span:last-child {
+  width: 17px;
+  justify-self: end;
+}
+.fx-scroll-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr);
+  align-items: center;
+  gap: clamp(30px,4vw,80px);
+  width: min(100%,1500px);
+  min-height: calc(100svh - var(--fx-nav-h,64px));
+  margin: var(--fx-nav-h,64px) auto 0;
+  padding: clamp(30px,5vw,80px) clamp(22px,4vw,75px);
+}
+/* Envoltorio de los elementos del hero que se mueven con el scroll */
+.fx-scroll-parallax {
+  min-width: 0;
+  will-change: transform, opacity;
+}
+.fx-scroll-hero-title {
+  min-width: 0;
+}
+.fx-scroll-overline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 clamp(22px,4.6svh,50px);
+  color: rgba(244,239,230,.57);
+  font-family: "IBM Plex Mono",ui-monospace,monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+}
+.fx-scroll-overline b {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3fd8d0;
+}
+.fx-scroll-overline i {
+  width: clamp(28px,3vw,50px);
+  height: 1px;
+  background: rgba(63,216,208,.7);
+}
+.fx-scroll-hero-title h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: #f6f0e4;
+  font-family: "Syne","Funnel Display",system-ui,sans-serif;
+  font-size: clamp(62px,8.5vw,148px);
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+.fx-scroll-hero-title h1 span {
+  display: block;
+}
+.fx-scroll-hero-title h1 .fx-scroll-accent {
+  color: #3fd8d0;
+}
+.fx-scroll-hero-subtitle {
+  max-width: 46ch;
+  margin: 30px 0 20px;
+  font-size: clamp(13px,1.1vw,17px);
+  line-height: 1.62;
+  color: rgba(244,239,230,.65);
+}
+.fx-scroll-hero-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-block: 14px;
+  border-bottom: 1px solid rgba(63,216,208,.65);
+  color: #3fd8d0;
+  font-family: "IBM Plex Mono",monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-decoration: none;
+  transition: gap .3s ease;
+}
+.fx-scroll-hero-enter:hover {
+  gap: 40px;
+}
+.fx-scroll-hero-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 15px;
+  color: rgba(244,239,230,.54);
+  font-family: "IBM Plex Mono",ui-monospace,monospace;
+  text-align: right;
+}
+.fx-scroll-hero-aside strong {
+  font-size: clamp(92px,15vw,232px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.065em;
+  color: rgba(63,216,208,.20);
+}
+.fx-scroll-hero-aside p {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+/* Indicador "scroll down": la flecha respira para invitar a bajar */
+.fx-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: #d7b981;
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+.fx-scroll-cue:hover,
+.fx-scroll-cue:focus-visible {
+  color: #f0d9a8;
+}
+.fx-scroll-cue span:last-child {
+  display: inline-block;
+  font-size: 24px;
+  animation: fx-cue-bob 1.9s ease-in-out infinite;
+}
+.fx-scroll-cue:hover span:last-child,
+.fx-scroll-cue:focus-visible span:last-child {
+  animation-duration: .9s;
+}
+@keyframes fx-cue-bob {
+  0%, 100% { transform: translateY(0);   opacity: .65; }
+  50%      { transform: translateY(8px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .fx-scroll-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 50px;
+  }
+  .fx-scroll-hero-title h1 {
+    font-size: clamp(48px,11.5vw,104px);
+  }
+  .fx-scroll-hero-aside {
+    align-items: flex-start;
+    margin-top: 24px;
+    text-align: left;
+  }
+  .fx-scroll-hero-aside strong {
+    display: none;
+  }
+  .fx-scroll-hero-aside p {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .fx-scroll-quick-nav a {
+    display: none;
+  }
+  .fx-scroll-hero-title h1 {
+    font-size: clamp(50px,12.2vw,78px);
+  }
+}
+
+.fx-rose-stage {
+  position: relative;
+  width: 100%;
+  height: min(72vh, 760px);
+  overflow: hidden;
+}
+.fx-rose-stage-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fx-rose-stage-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.fx-rose-stage-particles > [role="button"] {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* El hero tiene 3 hijos (título, escenario de la rosa, lateral) en un grid de 2
+   columnas: el lateral caía a una segunda fila y el "SCROLL DOWN" quedaba fuera de
+   la primera pantalla. Ahora el escenario y el lateral comparten la columna derecha:
+   la rosa de fondo y el lateral encima, abajo a la derecha.
+   (Para volver al comportamiento anterior, borra este bloque.) */
+.fx-scroll-hero-grid > .fx-scroll-parallax:first-child,
+.fx-scroll-hero-grid > .fx-rose-stage,
+.fx-scroll-hero-grid > .fx-scroll-parallax--aside {
+  grid-row: 1;
+}
+.fx-scroll-hero-grid > .fx-scroll-parallax:first-child { grid-column: 1; }
+.fx-scroll-hero-grid > .fx-rose-stage,
+.fx-scroll-hero-grid > .fx-scroll-parallax--aside { grid-column: 2; }
+.fx-scroll-hero-grid > .fx-scroll-parallax--aside {
+  z-index: 2;
+  align-self: end;
+  justify-self: end;
+  pointer-events: none;
+}
+.fx-scroll-hero-grid > .fx-scroll-parallax--aside a { pointer-events: auto; }
+/* En pantallas medianas el raíl de scroll (fijo, a la derecha) cae sobre el lateral:
+   se deja un carril libre para él. En pantallas anchas el hero queda centrado y no choca. */
+@media (min-width: 901px) and (max-width: 1599px) {
+  .fx-scroll-hero-grid > .fx-scroll-parallax--aside { margin-right: 52px; }
+}
+@media (max-width: 900px) {
+  .fx-scroll-hero-grid > .fx-scroll-parallax:first-child,
+  .fx-scroll-hero-grid > .fx-rose-stage,
+  .fx-scroll-hero-grid > .fx-scroll-parallax--aside {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .fx-scroll-hero-grid > .fx-scroll-parallax--aside {
+    align-self: start;
+    justify-self: start;
+  }
+}
+
+/* Los controles de navegación viven exclusivamente en ScrollStops.css. */
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-scroll-hero-enter,
+  .fx-scroll-cue {
+    transition: none;
+  }
+  .fx-scroll-cue span:last-child {
+    animation: none;
+  }
+  .fx-scroll-parallax {
+    will-change: auto;
+  }
+}
+
+/* FX header quick actions — anchored to the existing nav, not the crown. */
+.fx-scroll-quick-nav { flex: 1; justify-content: center; gap: clamp(16px, 3vw, 56px); }
+.fx-scroll-quick-nav > a { font-family: inherit; font-size: clamp(12px,1.1vw,16px); letter-spacing: .02em; text-transform: none; }
+.fx-scroll-nav-actions { display: flex; align-items: center; gap: 10px; position: absolute; right: clamp(18px,4vw,76px); top: 50%; transform: translateY(-50%); }
+.fx-scroll-quick-nav .fx-scroll-nav-icon { display: grid; place-items: center; width: 43px; height: 39px; padding: 4px; border: 1px solid rgba(54,163,205,.46); border-radius: 8px; background: linear-gradient(150deg,#0b3961,#071325); cursor: pointer; box-shadow: inset 0 1px 1px rgba(133,209,246,.18); }
+.fx-scroll-nav-icon img { width: 31px; height: 31px; object-fit: contain; }
+.fx-scroll-quick-nav .fx-scroll-nav-menu { align-content: center; justify-items: center; gap: 5px; }
+.fx-scroll-quick-nav .fx-scroll-nav-menu span, .fx-scroll-quick-nav .fx-scroll-nav-menu span:last-child { display: block; width: 22px; height: 2px; border-radius: 2px; background: #a8e5ff; }
+.fx-scroll-quick-nav .fx-scroll-nav-icon:hover, .fx-scroll-quick-nav .fx-scroll-nav-icon:focus-visible { border-color: #5dd6ef; background: #0a3c62; }
+@media (max-width: 850px) {
+  .fx-scroll-quick-nav { justify-content: flex-end; padding-right: 145px; gap: 12px; }
+  .fx-scroll-quick-nav > a { display: none; }
+  .fx-scroll-nav-actions { right: 14px; gap: 6px; }
+  .fx-scroll-quick-nav .fx-scroll-nav-icon { width: 38px; height: 36px; }
+}
+
+
+/* FX mobile header: independent chat/profile touch targets. */
+@media (max-width: 767px) {
+  .fx-scroll-nav-actions { gap: 10px; right: 12px; }
+  .fx-scroll-quick-nav .fx-scroll-nav-icon { flex: 0 0 38px; }
+  .fx-scroll-quick-nav { padding-right: 150px; }
+}
